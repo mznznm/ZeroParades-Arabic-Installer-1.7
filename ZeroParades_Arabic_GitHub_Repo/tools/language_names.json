@@ -1,0 +1,5 @@
+{
+ "_help": "Name shown in the in-game language list for the slot that now holds Arabic (the original German option). Change 'arabic_name' (e.g. to \"Arabic\") and rebuild. keep_native_names=true shows English / Espanol (latino) / etc. in their own names instead of Arabic translations.",
+ "arabic_name": "العربية",
+ "keep_native_names": true
+}

@@ -1,0 +1,18 @@
+v7.3 (2026-11-18)
+- إضافة: استخراج شجرة الحوارات الكاملة (67,719 سطرًا و1,535 مسارًا) وملف الشخصيات والقاموس عبر EXTRACT_TREE.bat وtools\extract_dialogue_tree.py إلى Translation\ZeroParades_Dialogue_Tree.xlsx وZeroParades_Glossary_And_Characters.xlsx.
+- تحسين: إكمال ترجمة جميع الأسطر الناقصة (1,267 سطرًا) بالفصحى وإدراجها في ZeroParades_Translation.xlsx (مع حفظ سجل التعديلات في ورقة Change_Log_4_Tree).
+- تحسين: تطبيق قواعد التأنيث والتذكير استنادًا إلى شجرة الحوارات (هيرشل والمحررة المساعدة وميليتا والشخصيات والمهارات والراوي)، وتوحيد مصطلحات القاموس (بسودوبود، النور/النوري، شلال، المشكال، مزار، رينوتل، موريتو)، وإصلاح أخطاء الواجهة والوسوم (<u> و{0}) والأرقام العربية الغربية وعلامات الترقيم.
+- إضافة: الخيار 7 في MENU.bat لاستخراج شجرة الحوارات، وإضافة tools\improve_translation.py.
+- إضافة: بناء مثبّت رسومي مستقل في ملف .exe واحد (ZeroParades_Arabic_Setup.exe عبر tools\setup_gui\SetupGui.cs وtools\build_setup_exe.py والخيار 8 في MENU.bat) باستخدام الخلفية المخصصة (tools\installer_bg.jpg)، يدعم الكشف التلقائي عن نسختي Steam وGOG والتثبيت والتحديث وإلغاء التثبيت (مع استكمال restore_original.py لاستعادة حزم before_in_place_patch أيضًا).
+v7.2 (2026-11-06)
+- إضافة: دعم Steam وGOG معًا. store_check.py يحدد المتجر تلقائيًا، ويتحقق بعد التعريب أن حجم كل حزمة مسجَّل في catalog.bin، ويقارنه بالكتالوج المُختبَر (tools\known_good\catalog_steam.bin / catalog_gog.bin). النتيجة تظهر في FIX_REPORT.txt (البند 9ب).
+- تعديل: رسائل FIX_ALL تذكر GOG Galaxy بجانب Steam.
+v7.1 (2026-11-06)
+- تعديل: رسائل الأداة الجديدة بالعربية، وتقرير FIX_REPORT.txt (PASS/WARN/FAIL في أول سطر).
+- تعديل: فحص إصدار اللعبة داخل FIX_ALL.bat (ينقل النسخ الاحتياطية القديمة جانبًا بعد التحديث) بدل ملف مستقل.
+- تعديل: uninstall.bat يستعيد الخط الأصلي والكتالوج من before_font_port (restore_original.py).
+- إضافة: رقم الإصدار في tools\VERSION ويظهر في التقرير.
+v7.0 (2026-11-06)
+- دعم تحديث اللعبة Console_D1 cs40910: إعادة حقن الخط العربي (port_arabic_font.py)، حزم جديدة، إصلاح التباعد للحزم الست.
+v6.1: النسخة السابقة (قبل التحديث).
+v7.1b: FIX_ALL.bat وuninstall.bat يبحثان عن اللعبة (المجلد الحالي، المسار المحفوظ، Steam والأقراص) وإلا يطلبان المسار ويحفظانه في game_path.txt؛ يمكن تشغيلهما من أي مكان. rebuild_translation يحفظ نسخة أصلية من حزمة النصوص تلقائيًا.

@@ -1,0 +1,208 @@
+{
+ "_help": "bands: [max_total_em, line_width_em]; a string whose total width (em) is <= max_total_em is wrapped at line_width_em (null = not wrapped, TMP decides). Calibration: dialogue box fits 18.24 em and rejects 21.82 em (screenshot 2026-10-22 'من النوع الذي يهجر') -> 17.5 em; warning paragraph box >= 32.7 em; settings labels box ~7.5-12 em. v1.9: dialogue W 17.2 em (inner-voice quote box fits 17.47 and rejects 18.25; main dialogue box fits 18.24, rejects 21.82); band totals now use the accurate per-word measure. v2.0 (2026-10-29): W 17.4 em (was 17.2); per-speaker bands ('speakers'); right alignment ('right_align').",
+ "default": {
+  "bands": [
+   [
+    17.4,
+    null
+   ],
+   [
+    1000000,
+    17.4
+   ]
+  ]
+ },
+ "sheets": {
+  "01_UI_menu": {
+   "bands": [
+    [
+     8,
+     null
+    ],
+    [
+     14,
+     7.5
+    ],
+    [
+     20,
+     null
+    ],
+    [
+     1000000,
+     18
+    ]
+   ]
+  },
+  "01_UI": {
+   "bands": [
+    [
+     22,
+     null
+    ],
+    [
+     1000000,
+     18
+    ]
+   ]
+  },
+  "00_": {
+   "bands": [
+    [
+     17.4,
+     null
+    ],
+    [
+     1000000,
+     17.4
+    ]
+   ]
+  },
+  "30_": {
+   "bands": [
+    [
+     17.4,
+     null
+    ],
+    [
+     1000000,
+     17.4
+    ]
+   ]
+  },
+  "40_": {
+   "bands": [
+    [
+     17.4,
+     null
+    ],
+    [
+     1000000,
+     17.4
+    ]
+   ]
+  },
+  "50_": {
+   "bands": [
+    [
+     17.4,
+     null
+    ],
+    [
+     1000000,
+     17.4
+    ]
+   ]
+  },
+  "60_": {
+   "bands": [
+    [
+     17.4,
+     null
+    ],
+    [
+     1000000,
+     17.4
+    ]
+   ]
+  },
+  "61_": {
+   "bands": [
+    [
+     17.4,
+     null
+    ],
+    [
+     1000000,
+     17.4
+    ]
+   ]
+  },
+  "70_": {
+   "bands": [
+    [
+     17.4,
+     null
+    ],
+    [
+     1000000,
+     17.4
+    ]
+   ]
+  },
+  "90_": {
+   "bands": [
+    [
+     17.4,
+     null
+    ],
+    [
+     1000000,
+     17.4
+    ]
+   ]
+  }
+ },
+ "text_overrides": {
+  "_help": "key -> LOGICAL Arabic text with explicit line breaks, used instead of the Excel cell. skillchecks/result_modal_label_passives: the label box fits ~10-13 em, so TMP wrapped the pre-reversed line itself and showed the END of the sentence on top; two explicit lines (8.6 em + 10.2 em) always fit.",
+  "skillchecks/result_modal_label_passives": "نتيجة الفحص السلبي\nهي مستوى مهارتك [{0}]+{1}",
+  "menu/settings_label_on": "تشغيل",
+  "menu/settings_label_off": "إيقاف",
+  "menu/settings_vsync_mode_off": "إيقاف"
+ },
+ "speakers": {
+  "_help": "per-speaker width bands (speaker id = column 'Speaker' of the Excel). They win over the sheet bands. narrator = the root-level paragraphs: their box starts ~45 px further left than the indented speaker lines, so it is wider. Screenshot 2026-10-29: a 17.17 em line fits easily and the next word (18.05 em) was cut only by our wrapper. Start value 19.0 em (box estimated ~19.9 em; the main dialogue box is known to fit 18.24 and to reject 21.82). If a narrator line ever gets re-wrapped by the game (lines in the wrong order), lower this number; if there is still room, raise it in steps of 0.3.",
+  "narrator": {
+   "bands": [
+    [
+     19.0,
+     null
+    ],
+    [
+     1000000,
+     19.0
+    ]
+   ]
+  }
+ },
+ "right_align": {
+  "_help": "TextMeshPro draws our pre-reversed lines LEFT-aligned, so short lines hang at the left and the right edge is ragged (Arabic wants the right edge straight). enabled=true wraps these entries in <align=right>..</align>. key_suffixes = last part of the text key. exclude_speakers: the player's own lines (they are also the numbered choices, whose number sits at the left). Set enabled to false and run rebuild_translation again if the game ever shows the tag as text.",
+  "enabled": true,
+  "key_suffixes": [
+   "dialog_lines",
+   "short_description",
+   "shortDescription"
+  ],
+  "exclude_speakers": [
+   "herschel"
+  ],
+  "open": "<align=right>",
+  "close": "</align>"
+ },
+ "key_suffix_bands": {
+  "_help": "width bands per text-key suffix (last part of the key). They win over speakers and sheets. short_description = the skill popup: its box is NARROWER than the dialogue box. Screenshot 2026-10-29: a line measured 16.69 em fits, but a line measured 16.32 em (real width ~3-4 percent more) plus the next word did not, so the game re-wrapped and the first word of the sentence dropped to a third line. 15.5 em leaves ~8 percent safety. If a popup line is still re-wrapped lower it by 0.5; if there is much free room raise it by 0.3.",
+  "short_description": {
+   "bands": [
+    [
+     15.5,
+     null
+    ],
+    [
+     1000000,
+     15.5
+    ]
+   ]
+  },
+  "shortDescription": {
+   "bands": [
+    [
+     15.5,
+     null
+    ],
+    [
+     1000000,
+     15.5
+    ]
+   ]
+  }
+ }
+}
